@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spanish Studio | Healthy living</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17263b;font:16px system-ui,sans-serif}header{background:#183b45;color:white;padding:24px max(20px,calc((100% - 850px)/2));}header h1{margin:0;font-size:27px}header p{margin:8px 0 0;color:#cce4e0}main{max-width:850px;margin:auto;padding:20px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}button,select{font:inherit;border:1px solid #cad5dc;border-radius:10px;padding:11px 15px;background:white;color:#183b45;cursor:pointer}button:hover{background:#e2f2ee}button.primary,nav button.active{background:#176b60;color:white;border-color:#176b60}button:disabled{opacity:.5;cursor:default}.panel{background:white;border:1px solid #dce3e9;border-radius:16px;padding:22px;margin-bottom:15px;box-shadow:0 3px 12px #183b4508}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.tile{text-align:left;min-height:110px}.tile strong{display:block;font-size:19px;margin-bottom:8px}.muted,small{color:#526575}h2{margin-top:0}h3{line-height:1.5}input,textarea{font:inherit;width:100%;padding:12px;border:1px solid #aabac5;border-radius:9px;margin:8px 0 12px}textarea{min-height:150px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.good{color:#176b60}.bad{color:#a23838}.feedback{background:#eef5f3;padding:14px;border-radius:9px;margin:12px 0}progress{width:100%;accent-color:#176b60}label{display:block;margin-top:10px}details{margin:12px 0}summary{cursor:pointer;color:#176b60} .passage{font-size:19px;line-height:1.65}footer{font-size:13px;color:#526575;margin:20px 0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e5a33a;outline-offset:2px}</style><header><h1>Spanish Studio</h1><p>AQA Higher · Year 10 · Llevar una vida sana</p></header><main><nav id="nav"></nav><div id="app"></div><footer>Independent revision resource · Not an official AQA assessment. Progress stays in this browser.</footer></main><script>
+const vocab=`tener calor|to be hot
+tener frío|to be cold
+tener hambre|to be hungry
+tener sed|to be thirsty
+tener suerte|to be lucky
+tener razón|to be right
+tener cuidado|to be careful
+tener que|to have to
+la comida|food, meal
+el desayuno|breakfast
+la cena|dinner
+la carne|meat
+el pescado|fish
+el pan|bread
+la leche|milk
+el agua|water
+la bebida|drink
+las patatas fritas|chips
+una dieta equilibrada|a balanced diet
+saludable|healthy
+los dulces|sweets
+vegano|vegan
+vegetariano|vegetarian
+comidas caseras|home-cooked meals
+el deporte|sport
+el ejercicio físico|physical exercise
+entrenar|to train
+correr|to run
+nadar|to swim
+caminar|to walk
+dar un paseo|to go for a walk
+estar en forma|to be fit
+el gimnasio|gym
+el equipo|team, equipment
+fuerte|strong
+débil|weak
+activo|active
+el fútbol|football
+el baloncesto|basketball
+el tenis|tennis
+el atletismo|athletics
+la gimnasia|gymnastics
+la natación|swimming
+el esquí|skiing
+el baile|dance
+la salud|health
+el cuerpo|body
+el corazón|heart
+el peso|weight
+enfermo|ill
+encontrarse bien|to feel well
+mejorarse|to get better
+el consejo|a piece of advice
+jubilarse|to retire
+sentirse|to feel
+levantarse|to get up
+acostarse|to go to bed
+despertarse|to wake up
+dormirse|to fall asleep
+dormir|to sleep
+relajarse|to relax
+evitar|to avoid
+fumar|to smoke
+el estrés|stress
+peligroso|dangerous
+responsable|responsible
+azúcar|sugar
+grasa|fat
+refrescos|fizzy drinks
+frutas y verduras|fruit and vegetables
+probar|to try
+descansar|to rest
+comprar|to buy
+necesitar|to need
+quedarse|to stay
+ir|to go
+beber|to drink
+cuidar|to look after
+bailar|to dance
+montar en bicicleta|to ride a bike
+hacer ejercicio|to do exercise
+jugar|to play
+practicar|to practise
+poder|to be able to
+deber|must, should
+hay que|one has to
+se debe|one should
+¿qué?|what?
+¿cómo?|how?
+¿cuándo?|when?
+¿dónde?|where?
+¿adónde?|where to?
+¿por qué?|why?
+¿quién?|who?
+¿cuánto?|how much?
+¿cuántos?|how many?
+¿cuál?|which?
+para llevar una vida sana|to lead a healthy life
+para mejorar tu dieta|to improve your diet
+para estar en forma|to stay in shape`.split('\n').map(x=>x.split('|'));
+const verbs={ser:'soy eres es somos sois son',estar:'estoy estás está estamos estáis están',ir:'voy vas va vamos vais van',contar:'cuento cuentas cuenta contamos contáis cuentan',dormir:'duermo duermes duerme dormimos dormís duermen',almorzar:'almuerzo almuerzas almuerza almorzamos almorzáis almuerzan',entender:'entiendo entiendes entiende entendemos entendéis entienden',cerrar:'cierro cierras cierra cerramos cerráis cierran',mentir:'miento mientes miente mentimos mentís mienten',repetir:'repito repites repite repetimos repetís repiten',pedir:'pido pides pide pedimos pedís piden',competir:'compito compites compite competimos competís compiten',servir:'sirvo sirves sirve servimos servís sirven',hacer:'hago haces hace hacemos hacéis hacen',poner:'pongo pones pone ponemos ponéis ponen',lavarse:'me_lavo te_lavas se_lava nos_lavamos os_laváis se_lavan',ducharse:'me_ducho te_duchas se_ducha nos_duchamos os_ducháis se_duchan','ir / ser (preterite)':'fui fuiste fue fuimos fuisteis fueron','leer (preterite)':'leí leíste leyó leímos leísteis leyeron','poder (preterite)':'pude pudiste pudo pudimos pudisteis pudieron','tener (preterite)':'tuve tuviste tuvo tuvimos tuvisteis tuvieron','hablar (preterite)':'hablé hablaste habló hablamos hablasteis hablaron','comer (preterite)':'comí comiste comió comimos comisteis comieron','vivir (preterite)':'viví viviste vivió vivimos vivisteis vivieron','tener (conditional)':'tendría tendrías tendría tendríamos tendríais tendrían','salir (conditional)':'saldría saldrías saldría saldríamos saldríais saldrían'};
+const speaking=[['¿Qué haces para mantenerte en buena forma?','Suelo bailar tres veces a la semana y camino al aire libre. Intento seguir una dieta equilibrada porque es importante para el cuerpo. Me gustaría hacer más ejercicio.','¿Con qué frecuencia haces ejercicio?'],['¿Cómo puedes mejorar tu vida?','Debería dormir ocho horas cada noche y beber más agua. También me gustaría pasar más tiempo al aire libre y reducir el tiempo que paso en las redes sociales.','¿Por qué es importante dormir bien?'],['¿Qué tipo de dieta hay en España? ¿Y tu dieta?','La dieta mediterránea incluye pescado, frutas, verduras y aceite de oliva. Intento comer equilibradamente, aunque me encanta el chocolate.','¿Qué desayunas normalmente?'],['¿Cómo es la rutina diaria en España?','En España la comida principal suele ser a las dos o las tres. Se cena bastante tarde, a las nueve o las diez. Algunas personas mayores duermen la siesta.','¿A qué hora cenas tú?'],['¿Qué hiciste ayer para mantenerte en forma?','Fui a una clase de baile durante una hora. Bebí mucha agua y comí ensalada con pollo. Me acosté temprano porque dormir bien es fundamental para la salud.','¿Qué comiste ayer?'],['¿Qué actividades vas a hacer este fin de semana para mantenerte en buena forma?','Voy a caminar con mis amigos si hace buen tiempo. También voy a bailar y preparar una comida saludable. Me gustaría ir en bicicleta.','¿Con quién vas a hacer ejercicio?'],['¿Qué piensas de la comida española?','Me encanta la paella porque contiene arroz, verduras y mariscos. He probado las tapas y me gustaría probar más platos tradicionales. Sin embargo, algunos platos contienen demasiada sal.','¿Qué plato español te gustaría probar?'],['¿Tienes un plato favorito?','Mi plato favorito es la pasta con salsa de tomate porque es deliciosa y fácil de preparar. Suelo comerla con mi familia los fines de semana.','¿Qué ingredientes lleva?'],['¿Tienes un vicio?','Me encanta el chocolate, especialmente el chocolate con leche. Lo como casi todos los días, pero contiene demasiado azúcar. Intentaré elegir una merienda más saludable.','¿Qué comiste después de cenar ayer?'],['Si fueras ministro/a de salud, ¿qué harías?','Si tuviera la oportunidad, reduciría el precio de la comida sana y construiría más instalaciones deportivas. Enseñaría a los alumnos la importancia de seguir una dieta equilibrada.','¿Cómo ayudarías a los jóvenes?']];
+const passages=[{text:'Normalmente, Lucía desayuna cereales con leche y va al colegio a pie. Ayer no hizo ejercicio porque estaba cansada. El sábado va a nadar con su hermana. Le gustaría comer menos dulces, aunque le encanta el chocolate.',q:[['How does Lucía travel to school?','on foot'],['Why did she not exercise yesterday?','she was tired'],['What will she do on Saturday?','swim with her sister'],['What would she like to eat less of?','sweets']]},{text:'A Pablo le encanta la comida española, sobre todo la paella. Sin embargo, piensa que algunos platos tienen demasiado aceite. El domingo pasado preparó una ensalada con pollo. Si fuera ministro de salud, reduciría el precio de las frutas y verduras.',q:[['What is his favourite Spanish dish?','paella'],['What criticism does he make?','too much oil'],['What did he prepare last Sunday?','chicken salad'],['What would he make cheaper?','fruit and vegetables']]},{text:'Antes, Marta bebía muchos refrescos. Ahora bebe agua y entrena tres veces a la semana. Para mejorar su salud, debería acostarse más temprano. Este fin de semana va a montar en bicicleta si hace buen tiempo.',q:[['What did Marta used to drink?','fizzy drinks'],['How often does she train?','three times a week'],['What should she do to improve her health?','go to bed earlier'],['What condition affects her weekend plan?','good weather']]},{text:'En mi familia cenamos a las siete, pero durante las vacaciones en España cenamos a las diez. Probé las tapas y me encantaron. El próximo verano me gustaría probar más platos tradicionales, aunque prefiero las comidas caseras.',q:[['When does the family normally eat dinner?','seven'],['When did they eat dinner in Spain?','ten'],['What did the speaker try?','tapas'],['What kind of food does the speaker prefer?','home-cooked meals']]}];
+const writing=[{bullets:['Your usual diet','What you did yesterday to keep fit','Your plans for next weekend','How you could improve your lifestyle'],model:'Normalmente intento seguir una dieta equilibrada. Desayuno cereales con leche y como muchas frutas y verduras porque son buenas para la salud. Sin embargo, me encanta el chocolate y lo como demasiado a menudo. Ayer fui a una clase de baile durante una hora y después bebí mucha agua. Este fin de semana voy a caminar con mis amigos si hace buen tiempo. También voy a preparar una comida saludable con mi familia. Para mejorar mi vida, debería dormir ocho horas cada noche y me gustaría probar nuevos deportes.'},{bullets:['Your favourite food and why','Your opinion of Spanish food','A meal you ate recently','What you would do as health minister'],model:'Mi plato favorito es la pasta con salsa de tomate porque es deliciosa y fácil de preparar. Me gusta mucho la comida española, especialmente la paella, que contiene arroz y verduras. Sin embargo, algunos platos tienen demasiado aceite. Ayer comí una ensalada con pollo y después comí un poco de chocolate. Si fuera ministra de salud, reduciría el precio de la comida sana para que todo el mundo pudiera comprarla. Además, construiría más instalaciones deportivas y enseñaría a los jóvenes la importancia de hacer ejercicio regularmente.'}];
+
+</script><script>
+const $=id=>document.getElementById(id), app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stats={};try{stats=JSON.parse(localStorage.getItem('spanishStudioV1')||'{}')}catch{};let mode='Home',session=[],pos=0,score=0,locked=false,activePassage,activeWriting,activeSpeak,rate=.85;
+const modes=['Home','Vocabulary','Grammar','Speaking','Listening','Reading','Writing','Mock','Mistakes'];
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const norm=s=>s.trim().toLowerCase().replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ');
+const save=()=>{try{localStorage.setItem('spanishStudioV1',JSON.stringify(stats))}catch{}};
+const record=(q,ok)=>{let s=stats[q.id]||{q,attempts:0,correct:0,wrong:false};s.attempts++;s.correct+=Number(ok);s.wrong=!ok;stats[q.id]=s;save()};
+const vq=vocab.flatMap(([es,en],i)=>[{id:'v'+i+'e',type:'Vocabulary',prompt:'Translate into English: '+es,answer:en,options:shuffle([en,...shuffle([...new Set(vocab.map(x=>x[1]).filter(x=>x!==en))]).slice(0,3)])},{id:'v'+i+'s',type:'Vocabulary',prompt:'Translate into Spanish: '+en,answer:es}]);
+const persons=['yo','tú','él / ella','nosotros/as','vosotros/as','ellos/as'];
+const gq=Object.entries(verbs).flatMap(([v,forms])=>forms.split(' ').map((f,i)=>({id:'g'+v+i,type:'Grammar',prompt:`${v} — ${persons[i]} (${v.includes('(')?'tense shown':'present'})`,answer:f.replace('_',' ')})));
+[['Me ___ las verduras. (gustar)','gustan'],['Me ___ el pescado. (gustar)','gusta'],['I am going to drink water.','voy a beber agua'],['I would like to try new sports.','me gustaría probar nuevos deportes'],['Yesterday I drank a lot of water.','ayer bebí mucha agua'],['I am going to get up.','me voy a levantar|voy a levantarme'],['I should sleep eight hours.','debería dormir ocho horas'],['First person present: conocer','conozco'],['First person present: caer','caigo'],['First person present: coger','cojo']].forEach(([prompt,answer],i)=>gq.push({id:'gx'+i,type:'Grammar',prompt,answer}));
+function nav(){ $('nav').innerHTML=modes.map(m=>`<button class="${mode===m?'active':''}" onclick="go('${m}')">${m}</button>`).join('') }
+function go(m){if(window.speechSynthesis)speechSynthesis.cancel();mode=m;nav();if(m==='Home')home();else if(m==='Vocabulary'||m==='Grammar')start(shuffle(m==='Vocabulary'?vq:gq).slice(0,12));else if(m==='Mistakes'){let a=Object.values(stats).filter(x=>x.wrong).map(x=>x.q);a.length?start(shuffle(a)):app.innerHTML='<div class="panel">No outstanding mistakes. Try a quiz first.</div>'}else if(m==='Speaking')speakPage();else if(m==='Writing')writePage();else if(m==='Reading'||m==='Listening')passagePage();else mockPage()}
+function home(){let a=Object.values(stats),n=a.reduce((s,x)=>s+x.attempts,0),c=a.reduce((s,x)=>s+x.correct,0);app.innerHTML=`<div class="panel"><h2>¡Vamos!</h2><p>Choose a skill to practise. Aim for a little revision every day.</p><div class="grid"><div><h2>${n}</h2>Answers attempted</div><div><h2>${n?Math.round(c/n*100)+'%':'—'}</h2>Quiz accuracy</div><div><h2>${a.filter(x=>x.wrong).length}</h2>To revisit</div></div>${['Vocabulary','Grammar','Reading','Listening'].map(t=>{let b=a.filter(x=>x.q.type===t),n=b.reduce((s,x)=>s+x.attempts,0),c=b.reduce((s,x)=>s+x.correct,0);return `<p>${t}: ${n?Math.round(c/n*100)+'%':'Not started'}<progress max="100" value="${n?c/n*100:0}"></progress></p>`}).join('')}</div><div class="grid">${Object.entries({Vocabulary:'Flashcards and translations',Grammar:'Verb forms and sentence practice',Speaking:'10 prepared questions + follow-ups',Listening:'Listen to Spanish passages',Reading:'Unseen comprehension',Writing:'90-word practice',Mock:'Mixed skills, no instant answers',Mistakes:'Retry incorrect answers'}).map(([m,d])=>`<button class="tile" onclick="go('${m}')"><strong>${m}</strong>${d}</button>`).join('')}</div>`}
+function start(a){session=a;pos=0;score=0;locked=false;quiz()}
+function quiz(){if(pos>=session.length){app.innerHTML=`<div class="panel"><h2>Session complete</h2><h1>${score} / ${session.length}</h1><p>Review your mistake bank or try another session.</p><button onclick="go('Mistakes')">Review mistakes</button> <button onclick="go('${mode}')">Try again</button></div>`;return}let q=session[pos];locked=false;app.innerHTML=`<div class="panel"><small>${q.type} · ${pos+1} of ${session.length}</small><progress max="${session.length}" value="${pos+1}"></progress><h3>${esc(q.prompt)}</h3>${q.options?q.options.map((x,i)=>`<p><button onclick="check(session[pos].options[${i}])">${esc(x)}</button></p>`).join(''):`<form id="answerForm"><input id="answer" autocomplete="off" placeholder="Your answer" required><div class="actions">${'áéíóúüñ¿¡'.split('').map(x=>`<button type="button" onclick="accent('${x}')">${x}</button>`).join('')}</div><button class="primary">Check answer</button></form>`}<div class="actions"><button onclick="hint()">Hint / flashcard</button><button onclick="check('')">Skip</button></div><div id="feedback"></div></div>`;if($('answerForm'))$('answerForm').onsubmit=e=>{e.preventDefault();check($('answer').value)}}
+function accent(c){let a=$('answer');if(a){a.setRangeText(c,a.selectionStart,a.selectionEnd,'end');a.focus()}}
+function hint(){if(!locked)$('feedback').innerHTML='<div class="feedback">Starts with: '+esc(session[pos].answer.slice(0,2))+'…</div>'}
+function check(s){if(locked)return;locked=true;let q=session[pos],ok=q.answer.split('|').some(a=>norm(a)===norm(s));score+=Number(ok);record(q,ok);$('feedback').innerHTML=`<div class="feedback"><strong class="${ok?'good':'bad'}">${ok?'¡Muy bien!':'Not quite'}</strong><p>Answer: ${esc(q.answer.replaceAll('|',' / '))}</p>${!ok&&norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')===norm(q.answer).normalize('NFD').replace(/[\u0300-\u036f]/g,'')?'<p>Check your accents.</p>':''}<button class="primary" onclick="pos++;quiz()">Next</button></div>`}
+function audio(t){if(!window.speechSynthesis){alert('Speech synthesis is unavailable in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=rate;let v=speechSynthesis.getVoices().find(v=>v.lang==='es-ES')||speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function speed(){return '<label>Audio speed <select onchange="rate=Number(this.value)"><option value=".65">Slow</option><option value=".85" selected>Practice</option><option value="1">Normal</option></select></label>'}
+function speakPage(i=Math.floor(Math.random()*speaking.length)){activeSpeak=i;let q=speaking[i];app.innerHTML=`<div class="panel"><h2>Speaking practice</h2><label>Choose a question <select onchange="speakPage(Number(this.value))">${speaking.map((_,j)=>`<option value="${j}" ${i===j?'selected':''}>Question ${j+1}</option>`).join('')}</select></label>${speed()}<div class="actions"><button class="primary" onclick="audio(speaking[activeSpeak][0])">▶ Listen to question</button><button onclick="speakPage((activeSpeak+1)%10)">Next question</button></div><details><summary>Reveal question text</summary><h3 lang="es">${esc(q[0])}</h3></details><p>Answer aloud for 30–45 seconds. Give a reason and develop your answer.</p><button onclick="audio(speaking[activeSpeak][2])">▶ Follow-up question</button><details><summary>Reveal follow-up</summary>${esc(q[2])}</details><details><summary>Model answer</summary><p lang="es">${esc(q[1])}</p><button onclick="audio(speaking[activeSpeak][1])">▶ Hear model</button></details><h3>Self-check</h3>${['I understood the question','I answered in full sentences','I used the appropriate tense','I gave a reason or extra detail'].map(x=>`<label><input style="width:auto" type="checkbox"> ${x}</label>`).join('')}</div>`}
+function passagePage(){activePassage=shuffle(passages)[0];let p=activePassage;app.innerHTML=`<div class="panel"><h2>${mode} comprehension</h2>${mode==='Listening'?speed()+'<button class="primary" onclick="audio(activePassage.text)">▶ Play Spanish audio</button>':'<p class="passage" lang="es">'+esc(p.text)+'</p>'}<p>Answer in English.</p>${p.q.map(([q],i)=>`<label>${i+1}. ${esc(q)}<input id="p${i}"></label>`).join('')}<button class="primary" onclick="markPassage()">Reveal answers</button> <button onclick="passagePage()">New passage</button><div id="feedback"></div></div>`}
+function markPassage(){let p=activePassage;$('feedback').innerHTML='<div class="feedback"><p>Compare your answers with the key. Equivalent wording is acceptable.</p>'+p.q.map(([q,a],i)=>`<p>${i+1}. ${esc(a)} <small> — Your answer: ${esc($('p'+i).value||'blank')}</small> <button onclick="markOne(${i},true,this)">Correct</button> <button onclick="markOne(${i},false,this)">Incorrect</button></p>`).join('')+'<details><summary>Transcript</summary>'+esc(p.text)+'</details></div>'}
+function markOne(i,ok,b){let p=activePassage;record({id:mode+p.text+i,type:mode,prompt:p.q[i][0]+' — '+p.text,answer:p.q[i][1]},ok);b.parentElement.querySelectorAll('button').forEach(x=>x.disabled=true);b.parentElement.append(ok?' ✓':' ✗')}
+function writePage(){activeWriting=shuffle(writing)[0];let p=activeWriting;app.innerHTML=`<div class="panel"><h2>90-word writing challenge</h2><p>Write in Spanish about healthy living. Cover all four points.</p><ul>${p.bullets.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><textarea id="draft" placeholder="Escribe aquí…" oninput="$('count').textContent=this.value.trim()?this.value.trim().split(/\\s+/).length:0"></textarea><p><strong id="count">0</strong> words · Aim for about 90</p><button onclick="$('model').hidden=false">Finish and self-assess</button> <button onclick="writePage()">New task</button><div id="model" hidden><h3>Self-assessment</h3>${['I covered all four points','I used appropriate time frames','I gave opinions and reasons','I checked verb endings, agreements and accents','I used linking words and varied vocabulary'].map(x=>`<label><input style="width:auto" type="checkbox"> ${x}</label>`).join('')}<h3>Example answer</h3><p lang="es">${esc(p.model)}</p><small>Model for comparison, not an automated mark.</small></div></div>`}
+function mockPage(){let qs=shuffle([...shuffle(vq).slice(0,5),...shuffle(gq).slice(0,5)]);activePassage=shuffle(passages)[0];activeWriting=shuffle(writing)[0];activeSpeak=Math.floor(Math.random()*10);let lp=shuffle(passages.filter(p=>p!==activePassage))[0];window.mock={qs,r:activePassage,l:lp};app.innerHTML=`<div class="panel"><h2>Mixed mock practice</h2><p>No hints. Answers are revealed at the end. Suggested time: 30 minutes.</p>${qs.map((q,i)=>`<label>${i+1}. ${esc(q.prompt)}<input id="m${i}"></label>`).join('')}<h3>Reading</h3><p>${esc(mock.r.text)}</p>${mock.r.q.map(([q],i)=>`<label>${esc(q)}<input id="r${i}"></label>`).join('')}<h3>Listening</h3><button onclick="audio(mock.l.text)">▶ Play audio</button>${mock.l.q.map(([q],i)=>`<label>${esc(q)}<input id="l${i}"></label>`).join('')}<h3>Speaking</h3><button onclick="audio(speaking[activeSpeak][0])">▶ Hear question</button><p>Answer aloud.</p><h3>Writing</h3><ul>${activeWriting.bullets.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><textarea placeholder="About 90 words"></textarea><button class="primary" onclick="finishMock(this)">Finish mock</button><div id="feedback"></div></div>`}
+function finishMock(b){b.disabled=true;let n=0;mock.qs.forEach((q,i)=>{let ok=q.answer.split('|').some(a=>norm(a)===norm($('m'+i).value));n+=Number(ok);record(q,ok)});$('feedback').innerHTML=`<div class="feedback"><h3>Vocabulary and grammar: ${n}/10</h3>${mock.qs.map((q,i)=>`<p>${i+1}. ${esc(q.answer)} — You: ${esc($('m'+i).value)}</p>`).join('')}<h3>Reading and listening answer keys</h3>${[mock.r,mock.l].map(p=>p.q.map(([q,a])=>`<p>${esc(q)} — ${esc(a)}</p>`).join('')).join('')}<h3>Speaking model</h3><p>${esc(speaking[activeSpeak][1])}</p><h3>Writing model</h3><p>${esc(activeWriting.model)}</p><p>Self-assess the remaining skills; this is not an official grade.</p></div>`}
+go('Home');
+
+</script></html>
